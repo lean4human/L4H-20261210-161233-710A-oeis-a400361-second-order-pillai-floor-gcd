@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-161233-710A-oeis-a400361-second-order-pillai-floor-gcd",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, put $P(n)=\\sum_{k=1}^{n}\\gcd(n,k)$ and $F(n)=\\sum_{k=1}^{n}\\gcd(n,\\lfloor n/k\\rfloor)$. Define the signed integer $a(n)=P(n)-F(n)$, the sequence OEIS A400361.\n\nProve that the series in the following specified constant is absolutely convergent:\n\n$$C=\\frac{3}{\\pi^2}\\left(-\\frac12+2\\gamma-\\frac{6\\zeta'(2)}{\\pi^2}\\right)-\\frac{\\pi^2}{12}-\\frac12\\sum_{d=1}^{\\infty}\\frac{\\varphi(d)\\bigl(\\psi(1+1/d)+\\gamma\\bigr)}{d^2}.$$\n\nHere $\\gamma$ is the Euler–Mascheroni constant, $\\varphi$ is Euler’s totient function, $\\psi(x)=\\Gamma'(x)/\\Gamma(x)$ is the digamma function, and $\\zeta$ is the Riemann zeta function. Prove that, as $N\\to\\infty$ through all positive integers,\n\n$$\\sum_{n=1}^{N}a(n)=\\frac{3}{\\pi^2}N^2\\log N+CN^2+o(N^2).$$",
+          "title": "OEIS A400361 conjecture on the exact second-order Pillai minus floor-gcd sum",
+          "value": "The exact secondary term measures the contribution of the floor-gcd sum to the cumulative difference from Pillai’s gcd-sum function. It identifies the constant through a convergent totient and digamma series."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $P(n)=\\sum_{k=1}^{n}\\gcd(n,k)$，$F(n)=\\sum_{k=1}^{n}\\gcd(n,\\lfloor n/k\\rfloor)$。定义整数差 $a(n)=P(n)-F(n)$，即 OEIS A400361 数列。\n\n证明下列指定常数中的无穷级数绝对收敛：\n\n$$C=\\frac{3}{\\pi^2}\\left(-\\frac12+2\\gamma-\\frac{6\\zeta'(2)}{\\pi^2}\\right)-\\frac{\\pi^2}{12}-\\frac12\\sum_{d=1}^{\\infty}\\frac{\\varphi(d)\\bigl(\\psi(1+1/d)+\\gamma\\bigr)}{d^2}.$$\n\n其中 $\\gamma$ 为欧拉–马歇罗尼常数，$\\varphi$ 为欧拉函数，$\\psi(x)=\\Gamma'(x)/\\Gamma(x)$ 为双伽马函数，$\\zeta$ 为黎曼泽塔函数。证明当 $N$ 沿所有正整数趋于无穷时，\n\n$$\\sum_{n=1}^{N}a(n)=\\frac{3}{\\pi^2}N^2\\log N+CN^2+o(N^2).$$",
+          "title": "OEIS A400361 猜想：Pillai 最大公因数和与取整最大公因数和之差的精确二阶累积公式",
+          "value": "精确的二阶项刻画了取整最大公因数和对其与 Pillai 最大公因数和之累积差的贡献，并通过收敛的欧拉函数与双伽马函数级数确定该常数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ctibor O. Zizka",
+          "OEIS Foundation Inc."
+        ],
+        "locator": "OEIS A400361, revision 17 (2026), COMMENTS, line beginning “Conjecture: Sum_{k=1..n} a(k)”. NAME and OFFSET specify the sequence and its positive index range. The sequence entry credits Ctibor O. Zizka (24 September 2026). The conjecture sentence is unsigned.",
+        "path": "README.md",
+        "prior_credit": "Ctibor O. Zizka is credited for the sequence entry. The conjecture sentence in revision 17 is unsigned. The classical Pillai second-order mean is prior mathematics, recorded in László Tóth’s 2010 survey. Trureturing proves the entire OEIS formula and convergence of its specified series in the fixed declaration D5.S3.ArithSums.A400361SecondTerm.result.",
+        "revision": "a636cdca8a44ce96fec69e27d052f4315ae83fe2",
+        "sha256": "8964b53330c322b63d6d7f6fa7246a4006a527d77502f3f5c54abafa8c0ad23a"
+      },
+      "state": "preparing",
+      "target_digest": "99c001147cdfbf1947be823f720196aeb77b9deffb435df89aadf4f969e9fe35"
+    }
+  }
 }
