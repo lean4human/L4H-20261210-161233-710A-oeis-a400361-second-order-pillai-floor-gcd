@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=1 both gcd sums are one and their difference is zero, as in the example at HTML line 265. The extension to zero has no effect on positive indices.",
+      "clause": "signed-sequence",
+      "conclusion": "Both natural sums are cast to ℤ before subtraction. The prefix S casts the signed value to the reals term by term, preserving the difference.",
+      "definitions": "NAME in HTML line 131 identifies A018804 and A384628 by their gcd formulas. Nat.gcd is symmetric, and positive natural division computes the floor.",
+      "dependencies": "Finset.Icc, Nat.gcd, natural division, finite sums and integer and real casts provide the source sequence operations.",
+      "hypotheses": "The interval Icc 1 n ensures that each quotient denominator k is nonzero. Every positive integer n is in the source domain.",
+      "nonvacuity": "The index set includes n=1 and every larger natural number, including composite n. The target evaluates the concrete arithmetic sequence.",
+      "quantifiers": "For every positive integer n, each finite sum ranges over all k from one through n, including both endpoints.",
+      "scope_and_credit": "HTML line 378 credits Ctibor O. Zizka for the entry. The conjecture sentence in COMMENTS has no separate signature. The ceiling variant in line 202 is a different expression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest d is one, so its digamma argument is two. As d increases, the arguments approach one from above and avoid Gamma poles.",
+      "clause": "special-functions",
+      "conclusion": "The defined real digamma and real zeta, together with Real.eulerMascheroniConstant and Nat.totient in coefficientTerm, give the named source functions.",
+      "definitions": "Digamma is the logarithmic derivative of Gamma. The real zeta restriction is the real part of Riemann zeta at real arguments.",
+      "dependencies": "Mathlib supplies Real.Gamma, deriv, riemannZeta, Euler’s constant and Nat.totient. At two the real derivative equals the real value of the analytic zeta derivative.",
+      "hypotheses": "For d at least one, 1+1/d is positive and Gamma is nonzero. Zeta is analytic at two, where its real restriction has the stated derivative.",
+      "nonvacuity": "All of these functions are fixed Mathlib objects evaluated at specific inputs and the coefficient depends on their actual values.",
+      "quantifiers": "The digamma function is evaluated at 1+1/d for every positive integer d. The zeta derivative is evaluated at the single real point two.",
+      "scope_and_credit": "These standard special functions are named in the two language statements and used by the OEIS constant. They identify functions within the single source conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index j=0 contributes d=1. The shift removes the zero divisor and includes every later positive index.",
+      "clause": "literal-coefficient",
+      "conclusion": "C equals (3/π²)(-1/2+2γ-6ζ′(2)/π²) minus π²/12 and minus half the infinite sum, all with real arithmetic.",
+      "definitions": "The summand multiplies φ(d) by ψ(1+1/d)+γ and divides by d squared. The entire expression for C has the signs and parentheses of HTML line 206.",
+      "dependencies": "The expression uses Real.pi, Real.eulerMascheroniConstant, the real zeta derivative, digamma, Euler totient, and real tsum over j+1.",
+      "hypotheses": "The positive index d ensures a nonzero divisor. The convergence of this series is an explicit conjunct of wishpool_target_prop.",
+      "nonvacuity": "C is fixed by the displayed expression. The proposition requires the asymptotic for this particular real number.",
+      "quantifiers": "The sum runs over all positive integers d. The Lean index j ranges over ℕ and j+1 enumerates exactly those positive integers.",
+      "scope_and_credit": "The approximate decimal -1.2036... in the source supplies context with no specified error tolerance. The exact expression is preserved throughout the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The reindexing includes d=1, avoids d=0 and retains the entire infinite tail of the source series.",
+      "clause": "convergence",
+      "conclusion": "Summability guarantees that the tsum in C denotes a genuine convergent series and establishes the explicit absolute convergence obligation.",
+      "definitions": "Mathlib Summable is unconditional summability over the index set, which in the real numbers is equivalent to absolute summability.",
+      "dependencies": "Mathlib real summability and coefficientTerm supply this condition. The source archive independently records the convergence obligation of originalClaim.",
+      "hypotheses": "Each coefficient is a definite real number at d=j+1. The target requires convergence unconditionally as a conjunct.",
+      "nonvacuity": "The summability condition concerns the actual totient and digamma coefficients and is an additional substantive obligation beyond defining a total tsum.",
+      "quantifiers": "Summability concerns the whole real sequence indexed by all j in ℕ and therefore the entire source series over positive d.",
+      "scope_and_credit": "The OEIS formula specifies an infinite series in C. Its terms are nonnegative since digamma increases on positive arguments and ψ(1)=-γ, so absolute convergence makes its intended well-definedness explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The ambient definitions extend to zero, which has no effect on the atTop limit. The limit covers all positive integer subsequences and intermediate indices.",
+      "clause": "unrestricted-asymptotic",
+      "conclusion": "The relation residual =o[atTop] N² expresses exactly S(N)=(3/π²)N² log N+C N²+o(N²) from HTML line 206.",
+      "definitions": "S is the real sum of signed a(n) over Icc 1 N. The residual removes (3/π²)N² log N and C N² before comparison with N².",
+      "dependencies": "The prefix, coefficient definition, real logarithm and Mathlib little-o at natural atTop supply the semantics of the source equality.",
+      "hypotheses": "The source is unconditional on the positive integer index. The target separately requires convergence of the fixed coefficient series.",
+      "nonvacuity": "The comparison scale N² is strictly positive for all N≥1, and its unbounded domain imposes a full asymptotic with the literal C.",
+      "quantifiers": "The natural atTop filter considers every sufficiently large natural N. Its positive tail represents all positive integers tending to infinity.",
+      "scope_and_credit": "The unsigned conjecture at HTML line 206 is the sole independent conjecture in the entry. The later pinned Trureturing result establishes the complete exact formula and convergence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Extending n or N to zero does not change sums starting at one or the natural atTop tail. The series always evaluates at d=j+1.",
+      "clause": "domain-and-conventions",
+      "conclusion": "The concrete definitions and unrestricted filter proposition represent all the frozen assumptions on indices, subtraction, logarithm and derivative.",
+      "definitions": "The gcd sums use natural numbers, integer subtraction precedes the real cast, Real.log is the natural logarithm, and realZeta is the real restriction.",
+      "dependencies": "Mathlib provides discrete number types, integer and real casts, the natural logarithm, differentiation and the filter semantics used by Target.lean.",
+      "hypotheses": "The divisor indices k and d are positive where used and the real zeta restriction is differentiated at two. These are the complete source conventions.",
+      "nonvacuity": "Icc 1 n is nonempty for n≥1, the atTop filter on ℕ is nontrivial, and the real coefficient is evaluated at positive d.",
+      "quantifiers": "The source indices n,k,d,N are positive. Lean uses Icc 1 n, j+1 and the natural atTop filter to realize the respective domains.",
+      "scope_and_credit": "These conventions express the NAME, OFFSET and COMMENTS of A400361. They preserve the full generality of the one independent conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0c578b529a751c42c8c8a90acd6899a802803096151e1a1d1927cb32d0f66ec7",
+  "repository": "lean4human/L4H-20261210-161233-710A-oeis-a400361-second-order-pillai-floor-gcd",
+  "reviewer_operation": "site-review-O4xsbKdSLbZ_3huW014UowUTtL3osaOXvS_mndlap64",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full conjecture at OEIS A400361 revision 17, HTML line 206, is matched against NAME at line 131 and OFFSET at line 184. Both decoded translations preserve the signed sequence, every coefficient term and sign, and the unrestricted positive-index little-o formula. The frozen target includes the well-definedness of the literal series as a summability conjunct. Each source obligation and convention has an anchored clause. The other COMMENTS and FORMULA items are stated results or context. The approximate decimal is descriptive. The source credit and later fixed complete proof have separate roles.",
+  "source_digest": "8964b53330c322b63d6d7f6fa7246a4006a527d77502f3f5c54abafa8c0ad23a",
+  "target_id": "proposition"
+}
