@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, put $P(n)=\\sum_{k=1}^{n}\\gcd(n,k)$ and $F(n)=\\sum_{k=1}^{n}\\gcd(n,\\lfloor n/k\\rfloor)$. Define the signed integer $a(n)=P(n)-F(n)$, the sequence OEIS A400361.",
+      "id": "signed-sequence",
+      "lean_fragment": "def A400361Target.pillai (n : ℕ) : ℕ := ∑ k ∈ Icc 1 n, Nat.gcd k n\n\n/-- The floor-gcd sum over the same indices. -/\ndef A400361Target.floorGcd (n : ℕ) : ℕ := ∑ k ∈ Icc 1 n, Nat.gcd n (n / k)\n\n/-- The signed difference defining A400361. -/\ndef A400361Target.a (n : ℕ) : ℤ :=\n  (A400361Target.pillai n : ℤ) - (A400361Target.floorGcd n : ℤ)\n\ndef A400361Target.S (N : ℕ) : ℝ := ∑ n ∈ Icc 1 N, (A400361Target.a n : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\gamma$ is the Euler–Mascheroni constant, $\\varphi$ is Euler’s totient function, $\\psi(x)=\\Gamma'(x)/\\Gamma(x)$ is the digamma function, and $\\zeta$ is the Riemann zeta function.",
+      "id": "special-functions",
+      "lean_fragment": "noncomputable def A400361Target.realZeta (x : ℝ) : ℝ := (riemannZeta (x : ℂ)).re\n\nnoncomputable def A400361Target.realDigamma (x : ℝ) : ℝ :=\n  deriv Real.Gamma x / Real.Gamma x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$C=\\frac{3}{\\pi^2}\\left(-\\frac12+2\\gamma-\\frac{6\\zeta'(2)}{\\pi^2}\\right)-\\frac{\\pi^2}{12}-\\frac12\\sum_{d=1}^{\\infty}\\frac{\\varphi(d)\\bigl(\\psi(1+1/d)+\\gamma\\bigr)}{d^2}.$$",
+      "id": "literal-coefficient",
+      "lean_fragment": "noncomputable def A400361Target.coefficientTerm (d : ℕ) : ℝ :=\n  (Nat.totient d : ℝ) * (A400361Target.realDigamma (1 + 1 / (d : ℝ)) +\n    Real.eulerMascheroniConstant) / (d : ℝ)^2\n\n/-- The exact coefficient specified by the OEIS conjecture. -/\nnoncomputable def A400361Target.C : ℝ :=\n  (3 / Real.pi^2) * (-1 / 2 + 2 * Real.eulerMascheroniConstant -\n    6 * deriv A400361Target.realZeta 2 / Real.pi^2) - Real.pi^2 / 12 -\n      (1 / 2) * ∑' j : ℕ, A400361Target.coefficientTerm (j + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the series in the following specified constant is absolutely convergent:",
+      "id": "convergence",
+      "lean_fragment": "Summable (fun j : ℕ => A400361Target.coefficientTerm (j + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that, as $N\\to\\infty$ through all positive integers,\n\n$$\\sum_{n=1}^{N}a(n)=\\frac{3}{\\pi^2}N^2\\log N+CN^2+o(N^2).$$",
+      "id": "unrestricted-asymptotic",
+      "lean_fragment": "noncomputable def A400361Target.residual (N : ℕ) : ℝ :=\n  A400361Target.S N - (3 / Real.pi^2) * (N : ℝ)^2 * Real.log N -\n    A400361Target.C * (N : ℝ)^2\n\n/-- Convergence of the coefficient series and the unrestricted little-o formula. -/\ndef wishpool_target_prop : Prop :=\n  Summable (fun j : ℕ => A400361Target.coefficientTerm (j + 1)) ∧\n    (fun N : ℕ => A400361Target.residual N) =o[atTop] (fun N : ℕ => (N : ℝ)^2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The indices $n,k,d,N$ are positive integers. Subtraction in $a(n)$ is signed. The logarithm is natural, and the zeta derivative at $2$ is taken on the real restriction of Riemann zeta.",
+      "id": "domain-and-conventions",
+      "lean_fragment": "def A400361Target.pillai (n : ℕ) : ℕ := ∑ k ∈ Icc 1 n, Nat.gcd k n\n\n/-- The floor-gcd sum over the same indices. -/\ndef A400361Target.floorGcd (n : ℕ) : ℕ := ∑ k ∈ Icc 1 n, Nat.gcd n (n / k)\n\n/-- The signed difference defining A400361. -/\ndef A400361Target.a (n : ℕ) : ℤ :=\n  (A400361Target.pillai n : ℤ) - (A400361Target.floorGcd n : ℤ)\n\ndef A400361Target.S (N : ℕ) : ℝ := ∑ n ∈ Icc 1 N, (A400361Target.a n : ℝ)\n\nnoncomputable def A400361Target.realZeta (x : ℝ) : ℝ := (riemannZeta (x : ℂ)).re\n\nnoncomputable def A400361Target.realDigamma (x : ℝ) : ℝ :=\n  deriv Real.Gamma x / Real.Gamma x\n\nnoncomputable def A400361Target.coefficientTerm (d : ℕ) : ℝ :=\n  (Nat.totient d : ℝ) * (A400361Target.realDigamma (1 + 1 / (d : ℝ)) +\n    Real.eulerMascheroniConstant) / (d : ℝ)^2\n\n/-- The exact coefficient specified by the OEIS conjecture. -/\nnoncomputable def A400361Target.C : ℝ :=\n  (3 / Real.pi^2) * (-1 / 2 + 2 * Real.eulerMascheroniConstant -\n    6 * deriv A400361Target.realZeta 2 / Real.pi^2) - Real.pi^2 / 12 -\n      (1 / 2) * ∑' j : ℕ, A400361Target.coefficientTerm (j + 1)\n\nnoncomputable def A400361Target.residual (N : ℕ) : ℝ :=\n  A400361Target.S N - (3 / Real.pi^2) * (N : ℝ)^2 * Real.log N -\n    A400361Target.C * (N : ℝ)^2\n\n/-- Convergence of the coefficient series and the unrestricted little-o formula. -/\ndef wishpool_target_prop : Prop :=\n  Summable (fun j : ℕ => A400361Target.coefficientTerm (j + 1)) ∧\n    (fun N : ℕ => A400361Target.residual N) =o[atTop] (fun N : ℕ => (N : ℝ)^2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a636cdca8a44ce96fec69e27d052f4315ae83fe2",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition fixes the signed sequence, convergence of the prescribed series and the unrestricted natural-index little-o law, supporting a citation to the later full formal result.",
+      "credit": "OEIS A400361 revision 17 credits Ctibor O. Zizka for the sequence and leaves the conjecture sentence unsigned. Tóth’s survey is classical Pillai background. The fixed Trureturing theorem supplies the full later proof.",
+      "motivation": "The exact second-order coefficient identifies how the floor-quotient gcd sum changes the cumulative Pillai gcd-sum asymptotic.",
+      "statement": "For each positive integer $n$, put $P(n)=\\sum_{k=1}^{n}\\gcd(n,k)$ and $F(n)=\\sum_{k=1}^{n}\\gcd(n,\\lfloor n/k\\rfloor)$. Define the signed integer $a(n)=P(n)-F(n)$, the sequence OEIS A400361.\n\nProve that the series in the following specified constant is absolutely convergent:\n\n$$C=\\frac{3}{\\pi^2}\\left(-\\frac12+2\\gamma-\\frac{6\\zeta'(2)}{\\pi^2}\\right)-\\frac{\\pi^2}{12}-\\frac12\\sum_{d=1}^{\\infty}\\frac{\\varphi(d)\\bigl(\\psi(1+1/d)+\\gamma\\bigr)}{d^2}.$$\n\nHere $\\gamma$ is the Euler–Mascheroni constant, $\\varphi$ is Euler’s totient function, $\\psi(x)=\\Gamma'(x)/\\Gamma(x)$ is the digamma function, and $\\zeta$ is the Riemann zeta function. Prove that, as $N\\to\\infty$ through all positive integers,\n\n$$\\sum_{n=1}^{N}a(n)=\\frac{3}{\\pi^2}N^2\\log N+CN^2+o(N^2).$$",
+      "title": "OEIS A400361 conjecture on the exact second-order Pillai minus floor-gcd sum"
+    },
+    "zh": {
+      "contribution": "冻结命题固定整数差数列、指定系数级数的绝对收敛性，以及沿所有正整数的二阶小 o 渐近式，可引用固定 Trureturing 声明证明整个命题。",
+      "credit": "OEIS A400361 第17版的数列条目署名 Ctibor O. Zizka，猜想句未单独署名。Tóth 综述是经典 Pillai 渐近式的背景文献。Trureturing 的固定声明给出完整解答。",
+      "motivation": "精确二阶系数刻画带取整商的最大公因数和如何影响 Pillai 最大公因数和的累积渐近式。",
+      "statement": "对每个正整数 $n$，令 $P(n)=\\sum_{k=1}^{n}\\gcd(n,k)$，$F(n)=\\sum_{k=1}^{n}\\gcd(n,\\lfloor n/k\\rfloor)$。定义整数差 $a(n)=P(n)-F(n)$，即 OEIS A400361 数列。\n\n证明下列指定常数中的无穷级数绝对收敛：\n\n$$C=\\frac{3}{\\pi^2}\\left(-\\frac12+2\\gamma-\\frac{6\\zeta'(2)}{\\pi^2}\\right)-\\frac{\\pi^2}{12}-\\frac12\\sum_{d=1}^{\\infty}\\frac{\\varphi(d)\\bigl(\\psi(1+1/d)+\\gamma\\bigr)}{d^2}.$$\n\n其中 $\\gamma$ 为欧拉–马歇罗尼常数，$\\varphi$ 为欧拉函数，$\\psi(x)=\\Gamma'(x)/\\Gamma(x)$ 为双伽马函数，$\\zeta$ 为黎曼泽塔函数。证明当 $N$ 沿所有正整数趋于无穷时，\n\n$$\\sum_{n=1}^{N}a(n)=\\frac{3}{\\pi^2}N^2\\log N+CN^2+o(N^2).$$",
+      "title": "OEIS A400361 猜想：Pillai 最大公因数和与取整最大公因数和之差的精确二阶累积公式"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-161233-710A-oeis-a400361-second-order-pillai-floor-gcd",
+  "review_scope": {
+    "boundary_cases": "The n=1 example gives a(1)=0. The finite sums and shifted infinite series begin at one, and atTop discards any initial value at zero.",
+    "correspondence": {
+      "conclusion": "The conjunction requires summability of the literal coefficient and the little-o residual after subtracting the exact logarithmic and quadratic terms.",
+      "correspondence": "Both language statements preserve the literal coefficients, arguments, exponents, signs and ranges of the unsigned OEIS conjecture, as do the frozen Lean definitions.",
+      "definitions": "The target defines Pillai and floor-gcd finite sums, integer subtraction, the real prefix, digamma, real zeta, the literal series coefficient and the residual.",
+      "hypotheses": "The original uses positive indices, signed subtraction and a natural logarithm. The target realizes positive ranges through intervals, j+1 and natural atTop.",
+      "reviewer": "site-review-O4xsbKdSLbZ_3huW014UowUTtL3osaOXvS_mndlap64",
+      "scope": "The single independent question is the unrestricted second-order formula with its exact convergent coefficient. The first-order bound, ceiling example and decimal approximation provide context.",
+      "source_statement": "OEIS A400361 NAME, OFFSET and COMMENTS at HTML lines 131, 184 and 206 specify the signed difference and exact second-order summatory conjecture."
+    },
+    "dependencies": "Mathlib supplies gcd, totient, Gamma, zeta, logarithm, real summability and asymptotics. The registered Trureturing declaration provides the later complete proof citation.",
+    "domains": "Finite gcd sums range over natural arguments on positive intervals. The difference is integer-valued and the prefix, coefficient, derivative and residual are real-valued.",
+    "nonvacuity": "The proposition contains unconditional summability and a full asymptotic over unbounded natural indices with the exact fixed C. The comparison scale is positive eventually.",
+    "preparer": "site-publication-a636cdca8a44ce96fec69e27d052f4315ae83fe2",
+    "reviewer": "site-review-O4xsbKdSLbZ_3huW014UowUTtL3osaOXvS_mndlap64",
+    "source_sha256": "8964b53330c322b63d6d7f6fa7246a4006a527d77502f3f5c54abafa8c0ad23a",
+    "target_digest": "99c001147cdfbf1947be823f720196aeb77b9deffb435df89aadf4f969e9fe35"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ctibor O. Zizka",
+      "OEIS Foundation Inc."
+    ],
+    "locator": "OEIS A400361, revision 17 (2026), COMMENTS, line beginning “Conjecture: Sum_{k=1..n} a(k)”. NAME and OFFSET specify the sequence and its positive index range. The sequence entry credits Ctibor O. Zizka (24 September 2026). The conjecture sentence is unsigned.",
+    "path": "README.md",
+    "prior_credit": "Ctibor O. Zizka is credited for the sequence entry. The conjecture sentence in revision 17 is unsigned. The classical Pillai second-order mean is prior mathematics, recorded in László Tóth’s 2010 survey. Trureturing proves the entire OEIS formula and convergence of its specified series in the fixed declaration D5.S3.ArithSums.A400361SecondTerm.result.",
+    "revision": "a636cdca8a44ce96fec69e27d052f4315ae83fe2",
+    "sha256": "8964b53330c322b63d6d7f6fa7246a4006a527d77502f3f5c54abafa8c0ad23a"
+  },
+  "source_digest": "8964b53330c322b63d6d7f6fa7246a4006a527d77502f3f5c54abafa8c0ad23a",
+  "sources": {
+    "README.md": {
+      "sha256": "8964b53330c322b63d6d7f6fa7246a4006a527d77502f3f5c54abafa8c0ad23a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter Topology Finset\nopen scoped BigOperators Asymptotics\n\n/-- Pillai's gcd sum over the positive indices up to n. -/\ndef A400361Target.pillai (n : ℕ) : ℕ := ∑ k ∈ Icc 1 n, Nat.gcd k n\n\n/-- The floor-gcd sum over the same indices. -/\ndef A400361Target.floorGcd (n : ℕ) : ℕ := ∑ k ∈ Icc 1 n, Nat.gcd n (n / k)\n\n/-- The signed difference defining A400361. -/\ndef A400361Target.a (n : ℕ) : ℤ :=\n  (A400361Target.pillai n : ℤ) - (A400361Target.floorGcd n : ℤ)\n\ndef A400361Target.S (N : ℕ) : ℝ := ∑ n ∈ Icc 1 N, (A400361Target.a n : ℝ)\n\nnoncomputable def A400361Target.realZeta (x : ℝ) : ℝ := (riemannZeta (x : ℂ)).re\n\nnoncomputable def A400361Target.realDigamma (x : ℝ) : ℝ :=\n  deriv Real.Gamma x / Real.Gamma x\n\nnoncomputable def A400361Target.coefficientTerm (d : ℕ) : ℝ :=\n  (Nat.totient d : ℝ) * (A400361Target.realDigamma (1 + 1 / (d : ℝ)) +\n    Real.eulerMascheroniConstant) / (d : ℝ)^2\n\n/-- The exact coefficient specified by the OEIS conjecture. -/\nnoncomputable def A400361Target.C : ℝ :=\n  (3 / Real.pi^2) * (-1 / 2 + 2 * Real.eulerMascheroniConstant -\n    6 * deriv A400361Target.realZeta 2 / Real.pi^2) - Real.pi^2 / 12 -\n      (1 / 2) * ∑' j : ℕ, A400361Target.coefficientTerm (j + 1)\n\nnoncomputable def A400361Target.residual (N : ℕ) : ℝ :=\n  A400361Target.S N - (3 / Real.pi^2) * (N : ℝ)^2 * Real.log N -\n    A400361Target.C * (N : ℝ)^2\n\n/-- Convergence of the coefficient series and the unrestricted little-o formula. -/\ndef wishpool_target_prop : Prop :=\n  Summable (fun j : ℕ => A400361Target.coefficientTerm (j + 1)) ∧\n    (fun N : ℕ => A400361Target.residual N) =o[atTop] (fun N : ℕ => (N : ℝ)^2)\n",
+    "state": "preparing",
+    "target_digest": "99c001147cdfbf1947be823f720196aeb77b9deffb435df89aadf4f969e9fe35"
+  },
+  "target_id": "proposition"
+}

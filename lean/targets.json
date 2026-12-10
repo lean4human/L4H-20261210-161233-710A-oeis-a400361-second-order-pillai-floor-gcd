@@ -24,6 +24,30 @@
           "value": "精确的二阶项刻画了取整最大公因数和对其与 Pillai 最大公因数和之累积差的贡献，并通过收敛的欧拉函数与双伽马函数级数确定该常数。"
         }
       },
+      "review": {
+        "boundary_cases": "The n=1 example gives a(1)=0. The finite sums and shifted infinite series begin at one, and atTop discards any initial value at zero.",
+        "correspondence": {
+          "conclusion": "The conjunction requires summability of the literal coefficient and the little-o residual after subtracting the exact logarithmic and quadratic terms.",
+          "correspondence": "Both language statements preserve the literal coefficients, arguments, exponents, signs and ranges of the unsigned OEIS conjecture, as do the frozen Lean definitions.",
+          "definitions": "The target defines Pillai and floor-gcd finite sums, integer subtraction, the real prefix, digamma, real zeta, the literal series coefficient and the residual.",
+          "hypotheses": "The original uses positive indices, signed subtraction and a natural logarithm. The target realizes positive ranges through intervals, j+1 and natural atTop.",
+          "reviewer": "site-review-O4xsbKdSLbZ_3huW014UowUTtL3osaOXvS_mndlap64",
+          "scope": "The single independent question is the unrestricted second-order formula with its exact convergent coefficient. The first-order bound, ceiling example and decimal approximation provide context.",
+          "source_statement": "OEIS A400361 NAME, OFFSET and COMMENTS at HTML lines 131, 184 and 206 specify the signed difference and exact second-order summatory conjecture."
+        },
+        "dependencies": "Mathlib supplies gcd, totient, Gamma, zeta, logarithm, real summability and asymptotics. The registered Trureturing declaration provides the later complete proof citation.",
+        "domains": "Finite gcd sums range over natural arguments on positive intervals. The difference is integer-valued and the prefix, coefficient, derivative and residual are real-valued.",
+        "evidence": {
+          "audit_sha256": "39a3ae2359845eb623db05294959362658125af6ceb8db2eafd541e187ca340a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0c578b529a751c42c8c8a90acd6899a802803096151e1a1d1927cb32d0f66ec7"
+        },
+        "nonvacuity": "The proposition contains unconditional summability and a full asymptotic over unbounded natural indices with the exact fixed C. The comparison scale is positive eventually.",
+        "preparer": "site-publication-a636cdca8a44ce96fec69e27d052f4315ae83fe2",
+        "reviewer": "site-review-O4xsbKdSLbZ_3huW014UowUTtL3osaOXvS_mndlap64",
+        "source_sha256": "8964b53330c322b63d6d7f6fa7246a4006a527d77502f3f5c54abafa8c0ad23a",
+        "target_digest": "99c001147cdfbf1947be823f720196aeb77b9deffb435df89aadf4f969e9fe35"
+      },
       "source": {
         "authors": [
           "Ctibor O. Zizka",
@@ -35,7 +59,7 @@
         "revision": "a636cdca8a44ce96fec69e27d052f4315ae83fe2",
         "sha256": "8964b53330c322b63d6d7f6fa7246a4006a527d77502f3f5c54abafa8c0ad23a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "99c001147cdfbf1947be823f720196aeb77b9deffb435df89aadf4f969e9fe35"
     }
   }
